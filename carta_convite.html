@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uma carta para ti ❤️</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.25) 0 2px, transparent 3px),
+        radial-gradient(circle at 80% 70%, rgba(255,255,255,.18) 0 2px, transparent 3px),
+        linear-gradient(135deg, #f8cdda, #f3a6bd 45%, #d98ca9);
+      background-size: 90px 90px, 120px 120px, cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 16px;
+      overflow-x: hidden;
+      color: #4a2632;
+    }
+
+    .hearts span {
+      position: fixed;
+      bottom: -30px;
+      font-size: 20px;
+      opacity: .65;
+      animation: float 8s linear infinite;
+      pointer-events: none;
+    }
+    .hearts span:nth-child(1) { left: 8%; animation-delay: 0s; }
+    .hearts span:nth-child(2) { left: 22%; animation-delay: 2s; font-size: 15px; }
+    .hearts span:nth-child(3) { left: 42%; animation-delay: 4s; }
+    .hearts span:nth-child(4) { left: 65%; animation-delay: 1s; font-size: 16px; }
+    .hearts span:nth-child(5) { left: 85%; animation-delay: 3s; }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      15% { opacity: .7; }
+      100% { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+    }
+
+    .envelope-wrap {
+      width: min(100%, 760px);
+      text-align: center;
+    }
+
+    .intro {
+      color: white;
+      margin-bottom: 18px;
+      text-shadow: 0 2px 12px rgba(90, 30, 50, .25);
+      animation: fadeIn 1.2s ease;
+    }
+    .intro h1 {
+      margin: 0 0 6px;
+      font-size: clamp(28px, 6vw, 46px);
+    }
+    .intro p {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      opacity: .9;
+    }
+
+    .letter {
+      background: #fffaf3;
+      border-radius: 5px;
+      padding: clamp(28px, 6vw, 58px);
+      text-align: left;
+      position: relative;
+      box-shadow: 0 25px 70px rgba(78, 25, 45, .25);
+      transform: rotate(-.5deg);
+      animation: appear 1.1s cubic-bezier(.2,.8,.2,1);
+    }
+
+    .letter::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(150, 76, 98, .18);
+      pointer-events: none;
+    }
+
+    .date {
+      text-align: right;
+      font-size: 14px;
+      opacity: .65;
+      margin-bottom: 30px;
+    }
+
+    .letter h2 {
+      font-size: clamp(25px, 5vw, 34px);
+      margin: 0 0 24px;
+      color: #8d3e58;
+    }
+
+    .letter p {
+      font-size: clamp(17px, 3vw, 20px);
+      line-height: 1.8;
+      margin: 0 0 18px;
+    }
+
+    .question {
+      text-align: center;
+      margin-top: 30px;
+      font-size: clamp(23px, 5vw, 31px) !important;
+      font-weight: bold;
+      color: #8d3e58;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+      font-family: Arial, sans-serif;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 26px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s, left .25s ease, top .25s ease;
+    }
+    button:hover { transform: translateY(-3px) scale(1.03); }
+
+    .yes {
+      background: #c94f75;
+      color: white;
+      box-shadow: 0 8px 20px rgba(201,79,117,.28);
+    }
+    .think {
+      background: #f0dfe4;
+      color: #633746;
+    }
+
+    #answer {
+      display: none;
+      text-align: center;
+      margin-top: 28px;
+      padding: 22px;
+      border-radius: 15px;
+      background: #fff0f4;
+      animation: pop .6s ease;
+    }
+    #answer h3 {
+      margin: 0 0 8px;
+      color: #a6385b;
+      font-size: 28px;
+    }
+    #answer p { margin: 0; font-family: Arial, sans-serif; font-size: 16px; }
+
+    .signature {
+      margin-top: 30px !important;
+      text-align: right;
+      font-style: italic;
+    }
+
+    .footer {
+      color: white;
+      font: 13px Arial, sans-serif;
+      opacity: .75;
+      margin-top: 16px;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(30px) rotate(-2deg); }
+      to { opacity: 1; transform: translateY(0) rotate(-.5deg); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pop {
+      0% { opacity: 0; transform: scale(.85); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 520px) {
+      .letter { padding: 28px 24px; }
+      .letter::before { inset: 8px; }
+      .letter p { line-height: 1.65; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" aria-hidden="true">
+    <span>♥</span><span>♡</span><span>♥</span><span>♡</span><span>♥</span>
+  </div>
+
+  <main class="envelope-wrap">
+    <div class="intro">
+      <h1>Uma carta para ti ❤️</h1>
+      <p>Abre quando estiveres pronta...</p>
+    </div>
+
+    <article class="letter">
+      <div class="date" id="date"></div>
+
+      <h2>Querida Beatriz,</h2>
+
+      <p>
+        Há algum tempo que tenho vontade de te dizer uma coisa,
+        mas achei que seria muito mais especial escrever-te uma carta.
+      </p>
+
+      <p>
+        Gosto da tua companhia, do teu jeito e, sinceramente,
+        gostava de passar um pouco mais de tempo contigo.
+      </p>
+
+      <p>
+        Por isso, pensei em fazer-te um convite...
+      </p>
+
+      <p>
+        Que tal sairmos os dois um dia destes? Pode ser para jantar,
+        tomar um café, dar uma volta ou simplesmente fazer qualquer
+        coisa juntos. Não precisa de ser nada demasiado elaborado —
+        só queria ter a oportunidade de estar contigo e conhecer-te
+        ainda melhor.
+      </p>
+
+      <p>
+        Não sei se vais aceitar, mas pelo menos posso dizer que tentei. 😅
+      </p>
+
+      <p class="question">Queres ir jantar comigo num sushi quando estiveres cá? 🍣❤️</p>
+
+      <div class="buttons" id="choiceArea">
+        <button class="yes" onclick="sayYes()">Sim ❤️</button>
+        <button class="think" id="noButton" onclick="runAway(event)">Não 😏</button>
+      </div>
+
+      <div id="answer">
+        <h3>Sabia que ias dizer que sim! 🥰</h3>
+        <p>Então fica combinado: sushi quando estiveres cá. 🍣❤️</p>
+      </div>
+
+      <p class="signature">
+        Com carinho,<br>
+        Diogo ❤️
+      </p>
+    </article>
+
+    <div class="footer">Feito especialmente para ti ✨</div>
+  </main>
+
+  <script>
+    document.getElementById("date").textContent =
+      new Date().toLocaleDateString("pt-PT", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+
+    function sayYes() {
+      document.getElementById("answer").style.display = "block";
+      document.querySelector(".buttons").style.display = "none";
+      burstHearts();
+    }
+
+    function runAway(event) {
+      const btn = document.getElementById("noButton");
+      const padding = 20;
+      const maxX = Math.max(padding, window.innerWidth - btn.offsetWidth - padding);
+      const maxY = Math.max(padding, window.innerHeight - btn.offsetHeight - padding);
+
+      // Make the button jump somewhere else on the screen.
+      btn.style.position = "fixed";
+      btn.style.left = Math.floor(Math.random() * maxX) + "px";
+      btn.style.top = Math.floor(Math.random() * maxY) + "px";
+      btn.textContent = "Não 😏";
+      event.preventDefault();
+    }
+
+    function burstHearts() {
+      for (let i = 0; i < 18; i++) {
+        const heart = document.createElement("div");
+        heart.textContent = Math.random() > .5 ? "❤️" : "💕";
+        heart.style.position = "fixed";
+        heart.style.left = (45 + Math.random() * 10) + "vw";
+        heart.style.top = "55vh";
+        heart.style.fontSize = (16 + Math.random() * 22) + "px";
+        heart.style.zIndex = "9999";
+        heart.style.pointerEvents = "none";
+        document.body.appendChild(heart);
+
+        const x = (Math.random() - .5) * 500;
+        const y = -(150 + Math.random() * 350);
+
+        heart.animate([
+          { transform: "translate(0,0) scale(.5)", opacity: 1 },
+          { transform: `translate(${x}px, ${y}px) scale(1.2)`, opacity: 0 }
+        ], {
+          duration: 1200 + Math.random() * 700,
+          easing: "cubic-bezier(.2,.7,.2,1)"
+        }).onfinish = () => heart.remove();
+      }
+    }
+  </script>
+</body>
+</html>
